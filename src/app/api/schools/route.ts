@@ -1,3 +1,4 @@
+import { clampLimit } from '@/lib/pagination';
 import 'server-only';
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthContext, assertTableWritable } from '@/lib/auth';
@@ -23,7 +24,7 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
 
     const page = Number(searchParams.get('page') ?? 1);
-    const limit = Number(searchParams.get('limit') ?? 10);
+    const limit = clampLimit(searchParams.get('limit'), 10);
     const search = searchParams.get('search') ?? '';
     const requestedSort = searchParams.get('sort') ?? 'unitid';
     const dir = searchParams.get('dir') === 'desc' ? 'DESC' : 'ASC';

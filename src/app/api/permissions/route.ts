@@ -1,3 +1,4 @@
+import { clampLimit } from '@/lib/pagination';
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import { getAuthContext, sessionExpiredResponse } from "@/lib/auth";
@@ -11,7 +12,7 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
   const page = Number(searchParams.get("page") || 1);
-  const limit = Number(searchParams.get("limit") || 10);
+  const limit = clampLimit(searchParams.get('limit'), 10);
   const search = searchParams.get("search") || "";
 
   const offset = (page - 1) * limit;

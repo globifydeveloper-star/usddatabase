@@ -5,9 +5,12 @@ declare global {
   var pgPool: Pool | undefined
 }
 
-const sslConfig = {
-  rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED === 'true',
-}
+// DB_SSL=false disables TLS entirely — used when connecting through an SSH
+// tunnel (the tunnel already encrypts traffic and the server has no SSL).
+const sslConfig =
+  process.env.DB_SSL === 'false'
+    ? false
+    : { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED === 'true' }
 
 // Prefer a single connection string (e.g. Supabase pooler) when provided,
 // otherwise fall back to discrete DB_* env vars.
@@ -34,13 +37,27 @@ if (process.env.NODE_ENV !== 'production') {
 let schemaEnsured = false
 export async function ensureSessionSchema() {
   if (schemaEnsured) return
+  // Run once per process, whatever the outcome — this is called from the
+  // heartbeat, so retrying on failure would log a warning every 45s per user.
+  schemaEnsured = true
   try {
+    // Check first with a read-only query: ALTER TABLE ... IF NOT EXISTS still
+    // requires table ownership, which a least-privilege CMS role lacks even
+    // when the column (migration 0006) is already there.
+    const { rowCount } = await pool.query(
+      `SELECT 1 FROM information_schema.columns
+       WHERE table_schema = current_schema()
+         AND table_name = 'cms_login_history' AND column_name = 'last_seen_at'`
+    )
+    if (rowCount) return
     await pool.query(
       'ALTER TABLE cms_login_history ADD COLUMN IF NOT EXISTS last_seen_at TIMESTAMPTZ DEFAULT now()'
     )
-    schemaEnsured = true
   } catch (err) {
-    console.warn('[DB] Schema check warning:', err)
+    console.warn(
+      '[DB] cms_login_history.last_seen_at is missing and could not be added — apply db/migrations/0006_cms_session_last_seen.sql as the table owner.',
+      err
+    )
   }
 }
 

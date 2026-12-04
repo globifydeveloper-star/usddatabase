@@ -167,7 +167,8 @@ export const MENU_ITEMS: MenuItemType[] = [
     children: [
       { key: 'usdusers', label: 'Usdusers', url: '/usdusers', parentKey: 'app-users-section' },
       { key: 'user-saved-colleges', label: 'User Saved Colleges', url: '/user-saved-colleges', parentKey: 'app-users-section' },
-      { key: 'user-saved-programs', label: 'User Saved Programs', url: '/user-saved-programs', parentKey: 'app-users-section' },
+      // Hidden: table does not exist in the us_degrees DB yet.
+      // { key: 'user-saved-programs', label: 'User Saved Programs', url: '/user-saved-programs', parentKey: 'app-users-section' },
       { key: 'user-compare-history', label: 'User Compare History', url: '/user-compare-history', parentKey: 'app-users-section' },
       { key: 'usduser-deactivations', label: 'Usduser Deactivations', url: '/usduser-deactivations', parentKey: 'app-users-section' },
       { key: 'usdusers-preferred-states', label: 'Usdusers Preferred States', url: '/usdusers-preferred-states', parentKey: 'app-users-section' },
@@ -189,7 +190,8 @@ export const MENU_ITEMS: MenuItemType[] = [
     label: 'Content',
     icon: 'ri:file-list-2-line',
     children: [
-      { key: 'generated-missing-earnings', label: 'Generated Missing Earnings', url: '/generated-missing-earnings', parentKey: 'content-section' },
+      // Hidden: table does not exist in the us_degrees DB yet.
+      // { key: 'generated-missing-earnings', label: 'Generated Missing Earnings', url: '/generated-missing-earnings', parentKey: 'content-section' },
       { key: 'states', label: 'States', url: '/states', parentKey: 'content-section' },
     ],
   },

@@ -4,8 +4,8 @@
 // route is added.
 export const KNOWN_CRUD_TABLES: string[] = [
   // generic crud.ts-backed tables
-  'admin',
   'admission_disclosure_categories',
+  'admissions_sat_ui',
   'athletic_content_blocks',
   'athletic_division_benchmarks',
   'athletic_sports',
@@ -16,7 +16,6 @@ export const KNOWN_CRUD_TABLES: string[] = [
   'costs_fetched',
   'earnings_against_courses_merged',
   'faculty_import',
-  'generated_missing_earnings',
   'program_debt',
   'program_descriptions',
   'pseo_entities',
@@ -35,7 +34,6 @@ export const KNOWN_CRUD_TABLES: string[] = [
   'usdusers_preferred_states',
   'user_compare_history',
   'user_saved_colleges',
-  'user_saved_programs',
   // legacy hand-rolled routes
   'academics',
   'admissions',

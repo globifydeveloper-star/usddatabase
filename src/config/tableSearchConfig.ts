@@ -226,11 +226,6 @@ export const TABLE_SEARCH = [
         route: '/user-saved-colleges',
     },
     {
-        name: 'User Saved Programs',
-        keywords: ['user saved programs', 'saved programs'],
-        route: '/user-saved-programs',
-    },
-    {
         name: 'User Compare History',
         keywords: ['user compare history', 'compare history'],
         route: '/user-compare-history',
@@ -269,11 +264,6 @@ export const TABLE_SEARCH = [
     },
 
     // Content
-    {
-        name: 'Generated Missing Earnings',
-        keywords: ['generated missing earnings', 'missing earnings'],
-        route: '/generated-missing-earnings',
-    },
     {
         name: 'States',
         keywords: ['states', 'state'],
