@@ -134,10 +134,27 @@ export const MENU_ITEMS: MenuItemType[] = [
     ],
   },
   {
+    key: "earnings",
+    label: "Earnings",
+    icon: 'ri:money-dollar-circle-line',
+    url: "/earnings",
+  },
+  {
     key: "earnings-against-courses-merged",
     label: "Earnings Against Courses Merged",
     icon: 'ri:line-chart-fill',
     url: "/earnings-against-courses-merged",
+  },
+  {
+    key: 'scorecard-section',
+    label: 'Scorecard Data',
+    icon: 'ri:calendar-check-line',
+    children: [
+      { key: 'scorecard-release', label: 'Scorecard Release', url: '/scorecard-release', parentKey: 'scorecard-section' },
+      { key: 'scorecard-data-vintage', label: 'Data Vintage', url: '/scorecard-data-vintage', parentKey: 'scorecard-section' },
+      { key: 'scorecard-admissions-flags', label: 'Admissions Flags', url: '/scorecard-admissions-flags', parentKey: 'scorecard-section' },
+      { key: 'school-federal-aid-status', label: 'Federal Aid Status', url: '/school-federal-aid-status', parentKey: 'scorecard-section' },
+    ],
   },
   {
     key: 'athletics-section',
@@ -174,6 +191,7 @@ export const MENU_ITEMS: MenuItemType[] = [
       { key: 'usdusers-preferred-states', label: 'Usdusers Preferred States', url: '/usdusers-preferred-states', parentKey: 'app-users-section' },
       { key: 'usdusers-preferred-programs', label: 'Usdusers Preferred Programs', url: '/usdusers-preferred-programs', parentKey: 'app-users-section' },
       { key: 'usd-apply-clicks', label: 'Apply Clicks', url: '/usd-apply-clicks', parentKey: 'app-users-section' },
+      { key: 'compare-matrix-entries', label: 'Compare Matrix Entries', url: '/compare-matrix-entries', parentKey: 'app-users-section' },
     ],
   },
   {

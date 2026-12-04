@@ -19,6 +19,7 @@ export type FieldType =
   | 'switch'
   | 'json'
   | 'datetime'
+  | 'date' // DATE columns, value is 'YYYY-MM-DD'
   | 'fk-school' // autocomplete against /api/schools/search -> sets `unitid`
   | 'fk-program'; // autocomplete against /api/programs/search -> sets `program_id`
 
@@ -270,6 +271,15 @@ export function makeCrudModal(config: CrudModalConfig) {
             <Form.Control
               type="datetime-local"
               value={value ? String(value).slice(0, 16) : ''}
+              disabled={disabled}
+              onChange={(e) => handleChange(f.key, e.target.value === '' ? null : e.target.value)}
+            />
+          );
+        case 'date':
+          return (
+            <Form.Control
+              type="date"
+              value={value ? String(value).slice(0, 10) : ''}
               disabled={disabled}
               onChange={(e) => handleChange(f.key, e.target.value === '' ? null : e.target.value)}
             />

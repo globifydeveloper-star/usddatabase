@@ -2,7 +2,9 @@
 
 import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
-import { Card, CardBody, CardHeader, CardTitle } from 'react-bootstrap';
+import { CardBody } from 'react-bootstrap';
+import DashboardCollapsibleCard from './DashboardCollapsibleCard';
+import { CardSkeleton, ListRowsSkeleton } from './DashboardSkeletons';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 type LoginHistoryEntry = {
@@ -26,6 +28,7 @@ const RecentLoginHistory = () => {
   const currentUser = useCurrentUser();
   const [effectiveUser, setEffectiveUser] = useState(currentUser);
   const [history, setHistory] = useState<LoginHistoryEntry[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   const refreshUser = useCallback(async () => {
     try {
@@ -72,23 +75,34 @@ const RecentLoginHistory = () => {
     fetch('/api/cms-login-history?page=1&limit=6')
       .then((r) => (r.ok ? r.json() : { data: [] }))
       .then((res) => setHistory(res.data ?? []))
-      .catch(() => setHistory([]));
+      .catch(() => setHistory([]))
+      .finally(() => setLoaded(true));
   }, [canViewLoginHistory]);
 
+  // undefined = still checking who the user is
+  if (effectiveUser === undefined) {
+    return (
+      <CardSkeleton>
+        <ListRowsSkeleton />
+      </CardSkeleton>
+    );
+  }
   if (!canViewLoginHistory) return null;
 
   return (
-    <Card className="h-100">
-      <CardHeader className="d-flex align-items-center justify-content-between">
-        <CardTitle as="h4" className="mb-0">
-          Recent Login History
-        </CardTitle>
+    <DashboardCollapsibleCard
+      storageKey="recent-login-history"
+      title="Recent Login History"
+      actions={
         <Link href="/login-history" className="fs-13 fw-semibold">
           View All
         </Link>
-      </CardHeader>
+      }
+    >
       <CardBody className="pt-0">
-        {history.length === 0 ? (
+        {!loaded ? (
+          <ListRowsSkeleton />
+        ) : history.length === 0 ? (
           <p className="text-muted mb-0">No login history recorded yet.</p>
         ) : (
           <div className="table-responsive">
@@ -118,7 +132,7 @@ const RecentLoginHistory = () => {
           </div>
         )}
       </CardBody>
-    </Card>
+    </DashboardCollapsibleCard>
   );
 };
 

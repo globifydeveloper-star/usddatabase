@@ -2,7 +2,9 @@
 
 import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
-import { Card, CardBody, CardHeader, CardTitle } from 'react-bootstrap';
+import { CardBody } from 'react-bootstrap';
+import DashboardCollapsibleCard from './DashboardCollapsibleCard';
+import { CardSkeleton, ListRowsSkeleton } from './DashboardSkeletons';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 
 type AuditLogEntry = {
@@ -25,6 +27,7 @@ const RecentAuditLogs = () => {
   const currentUser = useCurrentUser();
   const [effectiveUser, setEffectiveUser] = useState(currentUser);
   const [logs, setLogs] = useState<AuditLogEntry[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   const refreshUser = useCallback(async () => {
     try {
@@ -71,23 +74,34 @@ const RecentAuditLogs = () => {
     fetch('/api/cms-audit-logs?page=1&limit=6')
       .then((r) => (r.ok ? r.json() : { data: [] }))
       .then((res) => setLogs(res.data ?? []))
-      .catch(() => setLogs([]));
+      .catch(() => setLogs([]))
+      .finally(() => setLoaded(true));
   }, [canViewAuditLogs]);
 
+  // undefined = still checking who the user is
+  if (effectiveUser === undefined) {
+    return (
+      <CardSkeleton>
+        <ListRowsSkeleton />
+      </CardSkeleton>
+    );
+  }
   if (!canViewAuditLogs) return null;
 
   return (
-    <Card className="h-100">
-      <CardHeader className="d-flex align-items-center justify-content-between">
-        <CardTitle as="h4" className="mb-0">
-          Recent Audit Logs
-        </CardTitle>
+    <DashboardCollapsibleCard
+      storageKey="recent-audit-logs"
+      title="Recent Audit Logs"
+      actions={
         <Link href="/cms-audit-logs" className="fs-13 fw-semibold">
           View All
         </Link>
-      </CardHeader>
+      }
+    >
       <CardBody className="pt-0">
-        {logs.length === 0 ? (
+        {!loaded ? (
+          <ListRowsSkeleton />
+        ) : logs.length === 0 ? (
           <p className="text-muted mb-0">No activity recorded yet.</p>
         ) : (
           <div className="table-responsive">
@@ -116,7 +130,7 @@ const RecentAuditLogs = () => {
           </div>
         )}
       </CardBody>
-    </Card>
+    </DashboardCollapsibleCard>
   );
 };
 

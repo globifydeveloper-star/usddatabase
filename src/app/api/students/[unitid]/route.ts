@@ -24,8 +24,8 @@ export async function PUT(
   SET
     size = $1,
     grad_students = $2,
-    enrollment_grad_12_month = $3,
-    enrollment_undergrad_12_month = $4,
+    grad_12_month = $3,
+    undergrad_12_month = $4,
     fafsa_applications = $5,
     demographics_men = $6,
     demographics_women = $7,
@@ -38,8 +38,8 @@ export async function PUT(
   [
     body.size,
     body.grad_students,
-    body.enrollment_grad_12_month,
-    body.enrollment_undergrad_12_month,
+    body.grad_12_month,
+    body.undergrad_12_month,
     body.fafsa_applications,
     body.demographics_men,
     body.demographics_women,

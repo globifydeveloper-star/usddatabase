@@ -174,6 +174,33 @@ export const TABLE_SEARCH = [
         keywords: ['earnings', 'salary', 'income', 'roi', 'course earnings'],
         route: '/earnings-against-courses-merged',
     },
+    {
+        name: 'Earnings',
+        keywords: ['earnings', 'median earnings', 'debt', 'scorecard earnings'],
+        route: '/earnings',
+    },
+
+    // Scorecard Data
+    {
+        name: 'Scorecard Release',
+        keywords: ['scorecard release', 'release date', 'data as of'],
+        route: '/scorecard-release',
+    },
+    {
+        name: 'Scorecard Data Vintage',
+        keywords: ['scorecard data vintage', 'data vintage', 'data year', 'metric year'],
+        route: '/scorecard-data-vintage',
+    },
+    {
+        name: 'Scorecard Admissions Flags',
+        keywords: ['scorecard admissions flags', 'admissions flags', 'open admissions'],
+        route: '/scorecard-admissions-flags',
+    },
+    {
+        name: 'Federal Aid Status',
+        keywords: ['federal aid status', 'school federal aid status', 'title iv', 'pell'],
+        route: '/school-federal-aid-status',
+    },
 
     // Athletics
     {
@@ -249,6 +276,11 @@ export const TABLE_SEARCH = [
         name: 'Apply Clicks',
         keywords: ['apply clicks', 'usd apply clicks', 'applies', 'clicks'],
         route: '/usd-apply-clicks',
+    },
+    {
+        name: 'Compare Matrix Entries',
+        keywords: ['compare matrix entries', 'compare matrix', 'compare entries'],
+        route: '/compare-matrix-entries',
     },
 
     // Reports

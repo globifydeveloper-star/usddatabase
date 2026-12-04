@@ -19,6 +19,9 @@ const AdmissionDisclosureCategoriesModal = makeCrudModal({
     { key: 'disclaimer_tier', label: 'Disclaimer Tier', type: 'number', required: true },
     { key: 'disclaimer_text', label: 'Disclaimer Text', type: 'textarea' },
     { key: 'show_admission_rate_required', label: 'Show Admission Rate Required', type: 'switch' },
+    { key: 'show_badge_with_range', label: 'Show Badge With Range', type: 'switch' },
+    { key: 'contact_guidance', label: 'Contact Guidance', type: 'textarea' },
+    { key: 'description', label: 'Description', type: 'textarea' },
   ],
 });
 

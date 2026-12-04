@@ -17,8 +17,8 @@ const emptyStudent: Student = {
     unitid: '',
     size: null,
     grad_students: null,
-    enrollment_grad_12_month: null,
-    enrollment_undergrad_12_month: null,
+    grad_12_month: null,
+    undergrad_12_month: null,
     fafsa_applications: null,
     demographics_men: null,
     demographics_women: null,
@@ -229,10 +229,10 @@ const EditStudentsModal = ({ show, onClose, data, onSuccess }: Props) => {
                         <Form.Control
                             type="number"
                             min={0}
-                            value={formData.enrollment_grad_12_month ?? ''}
+                            value={formData.grad_12_month ?? ''}
                             onChange={(e) =>
                                 handleChange(
-                                    'enrollment_grad_12_month',
+                                    'grad_12_month',
                                     e.target.value === '' ? null : Number(e.target.value)
                                 )
                             }
@@ -244,10 +244,10 @@ const EditStudentsModal = ({ show, onClose, data, onSuccess }: Props) => {
                         <Form.Control
                             type="number"
                             min={0}
-                            value={formData.enrollment_undergrad_12_month ?? ''}
+                            value={formData.undergrad_12_month ?? ''}
                             onChange={(e) =>
                                 handleChange(
-                                    'enrollment_undergrad_12_month',
+                                    'undergrad_12_month',
                                     e.target.value === '' ? null : Number(e.target.value)
                                 )
                             }

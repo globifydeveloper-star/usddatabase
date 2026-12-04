@@ -10,14 +10,14 @@ export const studentColumns = [
   { id: 'grad_students', name: 'Grad Students', sort: true, width: '150px' },
 
   {
-    id: 'enrollment_grad_12_month',
+    id: 'grad_12_month',
     name: 'Grad 12 Month',
     sort: true,
     width: '150px',
   },
 
   {
-    id: 'enrollment_undergrad_12_month',
+    id: 'undergrad_12_month',
     name: 'Undergrad 12 Month',
     sort: true,
     width: '170px',

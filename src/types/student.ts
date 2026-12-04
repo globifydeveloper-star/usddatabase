@@ -3,8 +3,8 @@ export interface Student {
   unitid: string;
   size: string | null;
   grad_students: string | null;
-  enrollment_grad_12_month: string | null;
-  enrollment_undergrad_12_month: string | null;
+  grad_12_month: string | null;
+  undergrad_12_month: string | null;
   fafsa_applications: string | null;
   demographics_men: string | null;
   demographics_women: string | null;

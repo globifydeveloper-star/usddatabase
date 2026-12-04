@@ -16,6 +16,8 @@ const UsdreportsModal = makeCrudModal({
     { key: 'user_id', label: 'User Id', type: 'number', required: true },
     { key: 'pdf_storage_path', label: 'Pdf Storage Path', type: 'text' },
     { key: 'mime_type', label: 'Mime Type', type: 'text' },
+    { key: 'page_count', label: 'Page Count', type: 'number' },
+    { key: 'credit_spent', label: 'Credit Spent', type: 'switch' },
   ],
 });
 

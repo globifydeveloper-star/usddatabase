@@ -33,6 +33,12 @@ const UsdusersModal = makeCrudModal({
     { key:'graduation_year', label:'Graduation Year', type:'number' },
     { key:'high_school_name', label:'High School Name', type:'text' },
     { key:'preferred_degree_level', label:'Preferred Degree Level', type:'text' },
+    { key:'preferred_college_type', label:'Preferred College Type', type:'text' },
+    { key:'household_income_range', label:'Household Income Range', type:'text' },
+    { key:'sat_score', label:'Sat Score', type:'number' },
+    { key:'age_consent', label:'Age Consent', type:'switch' },
+    { key:'report_credits', label:'Report Credits', type:'number', required:true },
+    { key:'stripe_customer_id', label:'Stripe Customer Id', type:'text', disabledOnEdit:true },
   ],
 });
 

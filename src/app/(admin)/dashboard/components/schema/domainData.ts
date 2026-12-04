@@ -224,6 +224,54 @@ export const tables: SchemaTable[] = [
       { name: 'program_count', kind: 'column' },
     ],
   },
+  {
+    id: 'school_federal_aid_status',
+    domain: 'core_school',
+    columns: [
+      { name: 'unitid', kind: 'pk', refTable: 'schools', refColumn: 'unitid' },
+      { name: 'title_iv_eligibility_type', kind: 'column' },
+      { name: 'pell_grant_rate', kind: 'column' },
+      { name: 'ftft_federal_loan_rate', kind: 'column' },
+      { name: 'federal_aid_status', kind: 'column' },
+      { name: 'fetched_on', kind: 'column' },
+    ],
+  },
+  {
+    id: 'scorecard_admissions_flags',
+    domain: 'core_school',
+    columns: [
+      { name: 'unitid', kind: 'pk', refTable: 'schools', refColumn: 'unitid' },
+      { name: 'open_admissions_policy', kind: 'column' },
+      { name: 'test_requirements_api', kind: 'column' },
+      { name: 'admission_rate_api', kind: 'column' },
+      { name: 'fetched_on', kind: 'column' },
+    ],
+  },
+  {
+    id: 'scorecard_release',
+    domain: 'core_school',
+    standalone: true,
+    columns: [
+      { name: 'id', kind: 'pk' },
+      { name: 'release_date', kind: 'column' },
+      { name: 'release_summary', kind: 'column' },
+      { name: 'retrieved_on', kind: 'column' },
+      { name: 'source_url', kind: 'column' },
+      { name: 'verified_on', kind: 'column' },
+    ],
+  },
+  {
+    id: 'scorecard_data_vintage',
+    domain: 'core_school',
+    standalone: true,
+    columns: [
+      { name: 'metric', kind: 'pk' },
+      { name: 'scorecard_field', kind: 'column' },
+      { name: 'data_year', kind: 'column' },
+      { name: 'db_location', kind: 'column' },
+      { name: 'notes', kind: 'column' },
+    ],
+  },
 
   // -------------------------------------------------------------------------
   // DOMAIN 2: PROGRAMS & OUTCOMES (Hub: 'programs')
@@ -412,6 +460,9 @@ export const tables: SchemaTable[] = [
       { name: 'preferred_college_type', kind: 'column' },
       { name: 'sat_score', kind: 'column' },
       { name: 'age_consent', kind: 'column' },
+      { name: 'report_credits', kind: 'column' },
+      { name: 'stripe_customer_id', kind: 'column' },
+      { name: 'household_income_range', kind: 'column' },
     ],
   },
   {
@@ -440,6 +491,8 @@ export const tables: SchemaTable[] = [
       { name: 'pdf_data', kind: 'column' },
       { name: 'pdf_size', kind: 'column' },
       { name: 'mime_type', kind: 'column' },
+      { name: 'credit_spent', kind: 'column' },
+      { name: 'page_count', kind: 'column' },
     ],
   },
   {

@@ -1,5 +1,12 @@
 import 'server-only'
-import { Pool } from 'pg'
+import { Pool, types } from 'pg'
+
+// Return DATE columns as their literal 'YYYY-MM-DD' text. node-pg's default
+// turns them into a JS Date at *local* midnight, which serializes to the
+// previous day in UTC on any machine east of UTC (e.g. 2026-11-16 ->
+// "2026-11-15T18:30:00.000Z" in IST) — and an edit form would save that
+// shifted day back. 1082 = DATE oid.
+types.setTypeParser(1082, (value: string) => value)
 
 declare global {
   var pgPool: Pool | undefined

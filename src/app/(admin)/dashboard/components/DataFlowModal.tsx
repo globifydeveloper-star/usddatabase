@@ -5,6 +5,7 @@ import { Button, Modal, Card, CardBody } from 'react-bootstrap';
 import { useSearchParams } from 'next/navigation';
 import IconifyIcon from '@/components/wrappers/IconifyIcon';
 import SchemaERD from './SchemaERD';
+import { DataFlowBannerSkeleton } from './DashboardSkeletons';
 
 function DataFlowModalContent() {
     const [showModal, setShowModal] = useState(false);
@@ -125,7 +126,7 @@ function DataFlowModalContent() {
 
 export default function DataFlowModal() {
     return (
-        <Suspense fallback={null}>
+        <Suspense fallback={<DataFlowBannerSkeleton />}>
             <DataFlowModalContent />
         </Suspense>
     );
